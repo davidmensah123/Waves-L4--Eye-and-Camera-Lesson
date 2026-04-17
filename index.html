@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Eye and the Camera - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            font-size: 14pt;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-action {
+            background-color: #3b82f6;
+            color: white;
+            padding: 0.6rem 1.4rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-align: center;
+            border: none;
+            font-size: 11pt;
+        }
+
+        .btn-action:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .marker {
+            display: inline-block;
+            margin-left: 10px;
+            font-weight: bold;
+            font-size: 1.4rem;
+        }
+        .tick { color: #10b981; }
+        .cross { color: #ef4444; }
+
+        .input-text {
+            border-bottom: 2px solid #93c5fd;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-weight: 600;
+            color: #1e40af;
+            padding: 4px 5px;
+            font-size: 12pt;
+        }
+
+        .feedback-note {
+            display: none;
+            font-size: 11pt;
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+        }
+
+        h1 { font-size: 3.5rem !important; }
+        h2 { font-size: 1.8rem !important; color: #1e3a8a; }
+        h4 { font-size: 1.2rem !important; font-weight: 700; }
+
+        .ray-line { stroke: #f59e0b; stroke-width: 2; stroke-linecap: round; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .ray-cone { fill: #f59e0b; opacity: 0.2; transition: all 0.4s ease; }
+        
+        .drop-zone {
+            min-height: 40px;
+            border: 2px dashed #93c5fd;
+            border-radius: 0.5rem;
+            padding: 0.2rem 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            background: #f1f5f9;
+            min-width: 120px;
+            vertical-align: middle;
+            margin: 0 4px;
+        }
+
+        .drag-item {
+            background: white;
+            border: 1px solid #3b82f6;
+            padding: 2px 8px;
+            border-radius: 0.5rem;
+            cursor: grab;
+            font-size: 10pt;
+            font-weight: 600;
+            margin: 4px;
+            display: inline-block;
+            color: black;
+        }
+
+        .eye-part-label { cursor: help; transition: all 0.2s; fill: #64748b; font-weight: 600; }
+        .eye-part-label:hover { fill: #3b82f6; }
+        
+        .interactive-part { cursor: help; transition: opacity 0.2s; }
+        .interactive-part:hover { opacity: 0.7; }
+
+        .camera-comparison-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 1rem;
+            border-radius: 1rem;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <svg width="0" height="0" style="position: absolute;">
+        <defs>
+            <marker id="ray-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L0,6 L6,3 z" fill="#f59e0b" />
+            </marker>
+        </defs>
+    </svg>
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="font-extrabold text-blue-900 mb-2 tracking-tighter uppercase">The Eye and the Camera</h1>
+            <div class="flex flex-wrap justify-center gap-4 text-sm font-bold uppercase tracking-widest text-blue-600">
+                <span>Photoreceptors</span> • <span>Luminous</span> • <span>CCD</span> • <span>Inverted Image</span>
+            </div>
+        </header>
+
+        <!-- Section 1: Anatomy -->
+        <section class="card border-l-8 border-blue-500">
+            <h2 class="font-bold mb-6 underline decoration-blue-100 underline-offset-8">1. Structure of the Eye</h2>
+            <div class="flex flex-col gap-10">
+                
+                <!-- Part A: The Diagram (The Structure) -->
+                <div class="flex flex-col items-center">
+                    <div class="bg-white p-6 rounded-3xl border-2 border-slate-100 shadow-inner w-full max-w-2xl flex flex-col items-center">
+                        <h4 class="text-blue-900 text-xs uppercase mb-4 tracking-widest">Interactive Anatomy Diagram</h4>
+                        <svg viewBox="0 0 300 240" class="w-full h-auto">
+                            <circle cx="150" cy="120" r="80" fill="none" stroke="#e2e8f0" stroke-width="1" />
+                            
+                            <!-- Cornea -->
+                            <path id="path-cornea" d="M75 90 Q60 120 75 150" fill="none" stroke="#3b82f6" stroke-width="3" class="interactive-part" onmouseover="showEyeFunction('cornea')" onmouseout="hideEyeFunction()" />
+                            
+                            <!-- Lens -->
+                            <ellipse id="path-lens" cx="100" cy="120" rx="10" ry="30" fill="#f0f9ff" stroke="#3b82f6" stroke-width="2" class="interactive-part" onmouseover="showEyeFunction('lens')" onmouseout="hideEyeFunction()" />
+                            
+                            <!-- Iris -->
+                            <g id="path-iris" class="interactive-part" onmouseover="showEyeFunction('iris')" onmouseout="hideEyeFunction()">
+                                <line x1="85" y1="70" x2="85" y2="105" stroke="#1e3a8a" stroke-width="5" />
+                                <line x1="85" y1="135" x2="85" y2="170" stroke="#1e3a8a" stroke-width="5" />
+                            </g>
+
+                            <!-- Retina -->
+                            <path id="path-retina" d="M210 70 Q230 120 210 170" fill="none" stroke="#ef4444" stroke-width="2" class="interactive-part" onmouseover="showEyeFunction('retina')" onmouseout="hideEyeFunction()" />
+                            
+                            <!-- Optic Nerve -->
+                            <path id="path-optic" d="M228 110 L260 100 M228 130 L260 140" fill="none" stroke="#94a3b8" stroke-width="6" class="interactive-part" onmouseover="showEyeFunction('optic')" onmouseout="hideEyeFunction()" />
+                            
+                            <!-- Labels -->
+                            <text x="40" y="80" class="eye-part-label" font-size="9" onmouseover="showEyeFunction('cornea')" onmouseout="hideEyeFunction()">CORNEA</text>
+                            <text x="100" y="55" class="eye-part-label" font-size="9" onmouseover="showEyeFunction('iris')" onmouseout="hideEyeFunction()">IRIS</text>
+                            <text x="115" y="125" class="eye-part-label" font-size="9" onmouseover="showEyeFunction('lens')" onmouseout="hideEyeFunction()">LENS</text>
+                            <text x="235" y="90" class="eye-part-label" font-size="9" onmouseover="showEyeFunction('retina')" onmouseout="hideEyeFunction()">RETINA</text>
+                            <text x="240" y="155" class="eye-part-label" font-size="9" onmouseover="showEyeFunction('optic')" onmouseout="hideEyeFunction()">OPTIC NERVE</text>
+                            <text x="150" y="125" font-size="7" fill="#94a3b8" font-weight="bold" class="interactive-part" onmouseover="showEyeFunction('vitreous')" onmouseout="hideEyeFunction()">VITREOUS</text>
+                            <text x="85" y="122" font-size="7" fill="#1e293b" font-weight="bold" class="interactive-part" onmouseover="showEyeFunction('pupil')" onmouseout="hideEyeFunction()">PUPIL</text>
+                        </svg>
+                        <!-- Interaction Box -->
+                        <div id="eye-function-box" class="w-full mt-4 p-4 bg-blue-900 text-white rounded-2xl text-xs min-h-[60px] flex items-center justify-center text-center italic transition-all duration-300">
+                            Hover over labels or parts to discover their function.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part B: The Match Up Task -->
+                <div class="w-full flex justify-center">
+                    <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100 shadow-sm w-full max-w-4xl">
+                        <h4 class="text-blue-900 text-sm font-bold uppercase mb-4 text-center">Anatomy Match-Up Task</h4>
+                        <p class="text-xs text-center mb-6 italic">Drag each eye part into the correct function box.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- Left Column: Parts -->
+                            <div id="anatomy-parts-source" class="flex flex-col gap-3 p-4 bg-white/50 rounded-xl border border-blue-200">
+                                <h5 class="text-blue-900 text-[10px] font-bold uppercase mb-2 text-center">Eye Parts</h5>
+                                <div class="drag-item" draggable="true" id="drag-cornea">Cornea</div>
+                                <div class="drag-item" draggable="true" id="drag-retina">Retina</div>
+                                <div class="drag-item" draggable="true" id="drag-optic">Optic Nerve</div>
+                                <div class="drag-item" draggable="true" id="drag-lens">Lens</div>
+                            </div>
+                            
+                            <!-- Right Column: Functions -->
+                            <div class="flex flex-col gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="drop-zone !min-w-[140px]" id="dza-cornea"></div>
+                                    <span class="text-xs">Allows light to enter the eye.</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="drop-zone !min-w-[140px]" id="dza-retina"></div>
+                                    <span class="text-xs">Where the image is formed.</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="drop-zone !min-w-[140px]" id="dza-optic"></div>
+                                    <span class="text-xs">Transmits impulses to the brain.</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div class="drop-zone !min-w-[140px]" id="dza-lens"></div>
+                                    <span class="text-xs">Focuses image structure sharply.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 text-center">
+                            <button onclick="checkAnatomy()" class="btn-action w-full md:w-64">Check Anatomy Knowledge</button>
+                            <div id="anatomy-fb" class="text-center font-bold text-xs h-4 mt-2"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 2: Image Formation -->
+        <section class="card border-t-8 border-blue-400 bg-blue-50/20">
+            <h2 class="font-bold mb-6 underline decoration-blue-100 underline-offset-8">2. Image Formation & Accommodation</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div class="space-y-4">
+                    <p>Light from an object refracts through the lens to form a <b>real, inverted image</b> on the retina. The eye adjusts the lens shape to focus at different distances.</p>
+                    <div class="bg-white p-6 rounded-2xl border border-blue-200 shadow-sm">
+                        <h4 class="text-blue-900 text-xs mb-4 uppercase">Accommodation Simulator</h4>
+                        <div class="flex gap-4 mb-4">
+                            <button onclick="setEyeFocus('distant')" id="btn-distant" class="flex-1 py-2 rounded-xl text-xs font-bold uppercase transition-all bg-blue-600 text-white shadow-lg">Distant (Parallel Rays)</button>
+                            <button onclick="setEyeFocus('near')" id="btn-near" class="flex-1 py-2 rounded-xl text-xs font-bold uppercase transition-all bg-slate-200 text-slate-600">Near (Diverging Rays)</button>
+                        </div>
+                        <div id="accommodation-status" class="p-3 bg-blue-900 text-white rounded-xl text-xs space-y-1">
+                            <p id="acc-muscles">Ciliary Muscles: <b>Relaxed</b></p>
+                            <p id="acc-lens">Lens Shape: <b>Thin</b></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-3xl border-2 border-blue-200 flex flex-col items-center">
+                    <svg viewBox="0 0 300 160" class="w-full h-auto overflow-visible">
+                        <!-- Object (Pin/Tree) -->
+                        <g id="eye-obj" transform="translate(10, 40) scale(0.6)">
+                            <line x1="0" y1="0" x2="0" y2="80" stroke="#1e293b" stroke-width="4" />
+                            <circle cx="0" cy="0" r="10" fill="#ef4444" />
+                        </g>
+                        <!-- Eye Outer -->
+                        <path d="M140 30 Q120 80 140 130" fill="none" stroke="#3b82f6" stroke-width="2" />
+                        <circle cx="210" cy="80" r="60" fill="none" stroke="#cbd5e1" />
+                        <!-- Lens (Dynamic) -->
+                        <ellipse id="eye-dynamic-lens" cx="160" cy="80" rx="5" ry="25" fill="#f0f9ff" stroke="#3b82f6" stroke-width="2" />
+                        
+                        <!-- Rays (Dynamic) -->
+                        <line id="ray-top-ext" x1="10" y1="40" x2="155" y2="60" class="ray-line" marker-end="url(#ray-arrow)" />
+                        <line id="ray-bot-ext" x1="10" y1="80" x2="155" y2="100" class="ray-line" marker-end="url(#ray-arrow)" />
+                        
+                        <line id="ray-top-int" x1="165" y1="60" x2="265" y2="90" class="ray-line" marker-end="url(#ray-arrow)" />
+                        <line id="ray-bot-int" x1="165" y1="100" x2="265" y2="70" class="ray-line" marker-end="url(#ray-arrow)" />
+                        
+                        <!-- Retina Image -->
+                        <g id="eye-retina-img" transform="translate(265, 80) scale(0.25) rotate(180)">
+                            <line x1="0" y1="0" x2="0" y2="80" stroke="#1e293b" stroke-width="4" opacity="0.6" />
+                            <circle cx="0" cy="0" r="10" fill="#ef4444" opacity="0.6" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Retina Summary -->
+        <section class="card border-t-8 border-indigo-500">
+            <h2 class="font-bold mb-4 underline decoration-indigo-100 underline-offset-8">3. Processing at the Retina</h2>
+            <div class="max-w-4xl mx-auto space-y-6 text-sm leading-relaxed">
+                <div id="retina-source" class="flex flex-wrap justify-center p-4 bg-indigo-50 rounded-2xl border border-indigo-100 mb-6">
+                    <div class="drag-item" draggable="true" id="r-ps">photosensitive</div>
+                    <div class="drag-item" draggable="true" id="r-pr">photoreceptors</div>
+                    <div class="drag-item" draggable="true" id="r-rods">rods</div>
+                    <div class="drag-item" draggable="true" id="r-cones">cones</div>
+                    <div class="drag-item" draggable="true" id="r-light">light</div>
+                    <div class="drag-item" draggable="true" id="r-mov">movement</div>
+                    <div class="drag-item" draggable="true" id="r-bright">bright</div>
+                    <div class="drag-item" draggable="true" id="r-col">colour</div>
+                    <div class="drag-item" draggable="true" id="r-elec">electrical</div>
+                    <div class="drag-item" draggable="true" id="r-on">optic nerve</div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border-2 border-indigo-50 space-y-4 shadow-sm">
+                    <p>The retina is a <span class="drop-zone" id="dzr-1"></span> material which is made up of cells that respond to light. These cells are called <span class="drop-zone" id="dzr-2"></span>. There are 2 types: <span class="drop-zone" id="dzr-3"></span> and <span class="drop-zone" id="dzr-4"></span>.</p>
+                    <p>The rods are sensitive to <span class="drop-zone" id="dzr-5"></span> and dim <span class="drop-zone" id="dzr-6"></span>. The cones are sensitive to <span class="drop-zone" id="dzr-7"></span> light and <span class="drop-zone" id="dzr-8"></span>. Chemical reactions produce an <span class="drop-zone" id="dzr-9"></span> impulse which travels up the <span class="drop-zone" id="dzr-10"></span> to the brain.</p>
+                </div>
+
+                <div class="text-center mt-6">
+                    <button onclick="checkRetina()" class="btn-action">Verify Summary</button>
+                    <div id="retina-result" class="mt-4 font-bold text-indigo-600"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Detailed Camera Content -->
+        <section class="card border-t-8 border-slate-700">
+            <h2 class="font-bold mb-6 underline decoration-slate-200 underline-offset-8">4. Detailed Study: The Camera</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <div class="bg-slate-50 p-6 rounded-3xl border border-slate-200">
+                        <h4 class="text-slate-900 text-xs mb-4 uppercase tracking-widest">How a Camera Works</h4>
+                        <p class="text-sm leading-relaxed mb-4">A camera functions very similarly to the human eye. It uses a <b>converging lens</b> to focus light onto a photosensitive surface to produce a <b>real, vertically inverted</b> image that is smaller than the object.</p>
+                        
+                        <div class="grid grid-cols-1 gap-3">
+                            <div class="camera-comparison-card">
+                                <p class="text-xs font-bold text-blue-700 uppercase">Lens</p>
+                                <p class="text-[10pt]">Focuses incoming light rays directly onto the photosensitive surface (equivalent to the eye's <b>Lens</b>).</p>
+                            </div>
+                            <div class="camera-comparison-card">
+                                <p class="text-xs font-bold text-blue-700 uppercase">Aperture</p>
+                                <p class="text-[10pt]">An adjustable opening that controls the amount of light entering (equivalent to the <b>Pupil</b>).</p>
+                            </div>
+                            <div class="camera-comparison-card">
+                                <p class="text-xs font-bold text-blue-700 uppercase">Shutter</p>
+                                <p class="text-[10pt]">Controls the duration of light exposure to the sensor (equivalent to the <b>Iris</b> control mechanism).</p>
+                            </div>
+                            <div class="camera-comparison-card">
+                                <p class="text-xs font-bold text-blue-700 uppercase">Photosensitive Surface (CCD/Film)</p>
+                                <p class="text-[10pt]">Detects and records light. In digital cameras, a <b>CCD (Charge-Coupled Device)</b> converts light into electrical signals (equivalent to the <b>Retina</b>).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-3xl border-2 border-slate-100 flex flex-col items-center">
+                        <h4 class="text-slate-900 text-[10px] uppercase mb-4 tracking-widest text-center">Camera Ray Diagram</h4>
+                        <svg viewBox="0 0 200 120" class="w-full h-auto">
+                            <rect x="60" y="10" width="100" height="100" fill="none" stroke="#1e293b" stroke-width="2" />
+                            <rect x="40" y="35" width="20" height="50" fill="none" stroke="#1e293b" stroke-width="2" />
+                            <ellipse cx="60" cy="60" rx="4" ry="15" fill="#e0f2fe" stroke="#3b82f6" />
+                            <rect x="150" y="20" width="4" height="80" fill="#94a3b8" />
+                            <line x1="10" y1="20" x2="58" y2="50" class="ray-line" marker-end="url(#ray-arrow)" />
+                            <line x1="10" y1="100" x2="58" y2="70" class="ray-line" marker-end="url(#ray-arrow)" />
+                            <line x1="62" y1="50" x2="148" y2="80" class="ray-line" marker-end="url(#ray-arrow)" />
+                            <line x1="62" y1="70" x2="148" y2="40" class="ray-line" marker-end="url(#ray-arrow)" />
+                            <text x="15" y="115" font-size="7" font-weight="bold">OBJECT</text>
+                            <text x="120" y="115" font-size="7" font-weight="bold">INVERTED IMAGE</text>
+                        </svg>
+                    </div>
+
+                    <div class="p-6 bg-slate-900 text-white rounded-3xl shadow-xl">
+                        <h4 class="text-blue-400 text-xs mb-4 uppercase tracking-widest">Real vs Virtual Images</h4>
+                        <ul class="text-xs space-y-4">
+                            <li class="flex gap-3">
+                                <span class="text-green-400 font-bold">REAL:</span>
+                                <span>Can be projected onto a screen (like the image on a camera sensor or the retina).</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="text-orange-400 font-bold">VIRTUAL:</span>
+                                <span>Cannot be caught on a screen. It appears to be at a location where light does not actually reach (like your reflection in a mirror).</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Pinhole Simulator -->
+        <section class="card border-t-8 border-orange-500 bg-orange-50/10">
+            <h2 class="font-bold mb-4 underline decoration-orange-100 underline-offset-8">5. The Pinhole Camera Simulation</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <p>A pinhole camera demonstrates that light travels in <b>straight lines</b>. A small hole ensures only one ray from each point of the object hits the screen, creating a sharp image.</p>
+                    <div class="p-6 bg-white rounded-2xl border border-orange-200 shadow-sm">
+                        <h4 class="text-orange-900 text-xs mb-4 uppercase tracking-widest">Aperture Size Control</h4>
+                        <input type="range" id="pin-slider" min="1" max="15" value="2" class="w-full accent-orange-600 mb-6" oninput="updatePinSim()">
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div class="p-2 bg-orange-50 rounded-lg">
+                                <span class="text-[10px] font-bold uppercase">Image Brightness</span>
+                                <p id="pin-bright-text" class="text-xs font-bold text-orange-700">Dim</p>
+                            </div>
+                            <div class="p-2 bg-orange-50 rounded-lg">
+                                <span class="text-[10px] font-bold uppercase">Image Clarity</span>
+                                <p id="pin-blur-text" class="text-xs font-bold text-orange-700">Sharp</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-900 p-6 rounded-3xl flex flex-col items-center">
+                    <svg viewBox="0 0 240 140" class="w-full h-auto overflow-visible">
+                        <g transform="translate(15, 60) scale(0.8)">
+                            <rect x="-4" y="0" width="8" height="40" fill="#cbd5e1" />
+                            <path d="M0 -15 Q6 0 0 5 Q-6 0 0 -15" fill="#f59e0b" />
+                        </g>
+                        <polygon id="pin-ray-cone-top" points="15,45 100,70 185,95" class="ray-cone" />
+                        <polygon id="pin-ray-cone-bot" points="15,100 100,70 185,40" class="ray-cone" />
+                        <rect x="100" y="20" width="100" height="100" fill="none" stroke="white" stroke-width="1.5" />
+                        <line x1="100" y1="20" x2="100" y2="120" stroke="white" stroke-width="4" />
+                        <circle id="pin-hole-circ" cx="100" cy="70" r="2" fill="#0f172a" />
+                        <g id="pin-img-result" transform="translate(185, 70) rotate(180) scale(0.6)">
+                            <rect x="-4" y="0" width="8" height="40" fill="#cbd5e1" />
+                            <path d="M0 -15 Q6 0 0 5 Q-4 0 0 -15" fill="#f59e0b" />
+                        </g>
+                        <text x="110" y="115" fill="white" font-size="7" font-weight="bold">SCREEN</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Plenary Assessment -->
+        <section class="card bg-slate-900 text-white">
+            <h2 class="text-blue-400 font-extrabold mb-8 text-center uppercase tracking-tighter">Plenary Review</h2>
+            <div id="plenary-container" class="max-w-4xl mx-auto space-y-2 text-xs"></div>
+            <div class="text-center mt-10">
+                <button onclick="markPlenary()" class="btn-action bg-white !text-slate-900 px-16 py-4 text-xl font-extrabold uppercase hover:bg-blue-50">Submit Final Score</button>
+                <div id="plenary-result" class="mt-6 text-2xl font-bold text-blue-400 h-10"></div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="py-12 text-center text-slate-500 text-xs uppercase tracking-widest border-t border-slate-200 mt-10">
+        <p>© 2026 Science Mastery Series • Wave Module 4 • The Eye and the Camera</p>
+    </footer>
+
+    <script>
+        // --- Eye Anatomy Interactions ---
+        const eyeFunctions = {
+            cornea: "CORNEA: A clear window which allows light to enter the eye and starts the focusing process.",
+            iris: "IRIS: A muscle that changes size to control the amount of light entering the eye via the pupil.",
+            lens: "LENS: A jelly-like structure which helps to focus an image sharply on the back of the eye.",
+            retina: "RETINA: The photosensitive layer where the image is formed and light is converted into electrical signals.",
+            optic: "OPTIC NERVE: Transmits electrical impulses from the retina to the brain for processing.",
+            vitreous: "VITREOUS HUMOUR: A jelly-like substance that helps maintain the round shape of the eye.",
+            pupil: "PUPIL: The hole in the centre of the iris that allows light to pass into the eye."
+        };
+
+        function showEyeFunction(part) {
+            const box = document.getElementById('eye-function-box');
+            box.innerText = eyeFunctions[part];
+            box.style.backgroundColor = "#1e40af";
+        }
+
+        function hideEyeFunction() {
+            const box = document.getElementById('eye-function-box');
+            box.innerText = "Hover over labels or parts to discover their function.";
+            box.style.backgroundColor = "#1e3a8a";
+        }
+
+        function checkAnatomy() {
+            const sol = {
+                'dza-cornea': 'drag-cornea',
+                'dza-retina': 'drag-retina',
+                'dza-optic': 'drag-optic',
+                'dza-lens': 'drag-lens'
+            };
+            let score = 0;
+            for (let id in sol) {
+                const zone = document.getElementById(id);
+                if (zone.children.length > 0 && zone.children[0].id === sol[id]) {
+                    score++;
+                    zone.style.borderColor = '#10b981';
+                } else {
+                    zone.style.borderColor = '#ef4444';
+                }
+            }
+            const fb = document.getElementById('anatomy-fb');
+            fb.innerText = `Final Score: ${score}/4`;
+            fb.style.color = score === 4 ? "#10b981" : "#ef4444";
+        }
+
+        // --- Accommodation Simulator ---
+        function setEyeFocus(mode) {
+            const lens = document.getElementById('eye-dynamic-lens');
+            const obj = document.getElementById('eye-obj');
+            const r1 = document.getElementById('ray-top-ext');
+            const r2 = document.getElementById('ray-bot-ext');
+            const muscText = document.getElementById('acc-muscles');
+            const lensText = document.getElementById('acc-lens');
+            
+            document.getElementById('btn-distant').className = mode === 'distant' ? 'flex-1 py-2 rounded-xl text-xs font-bold uppercase transition-all bg-blue-600 text-white shadow-lg' : 'flex-1 py-2 rounded-xl text-xs font-bold uppercase transition-all bg-slate-200 text-slate-600';
+            document.getElementById('btn-near').className = mode === 'near' ? 'flex-1 py-2 rounded-xl text-xs font-bold uppercase transition-all bg-blue-600 text-white shadow-lg' : 'flex-1 py-2 rounded-xl text-xs font-bold uppercase transition-all bg-slate-200 text-slate-600';
+
+            if (mode === 'distant') {
+                lens.setAttribute('rx', '5');
+                obj.setAttribute('transform', 'translate(10, 55) scale(0.4)');
+                r1.setAttribute('x1', '10'); r1.setAttribute('y1', '60');
+                r1.setAttribute('x2', '155'); r1.setAttribute('y2', '60');
+                r2.setAttribute('x1', '10'); r2.setAttribute('y1', '100');
+                r2.setAttribute('x2', '155'); r2.setAttribute('y2', '100');
+                muscText.innerHTML = "Ciliary Muscles: <b>Relaxed</b>";
+                lensText.innerHTML = "Lens Shape: <b>Thin</b>";
+            } else {
+                lens.setAttribute('rx', '10');
+                obj.setAttribute('transform', 'translate(80, 55) scale(0.4)');
+                r1.setAttribute('x1', '80'); r1.setAttribute('y1', '60');
+                r1.setAttribute('x2', '150'); r1.setAttribute('y2', '55');
+                r2.setAttribute('x1', '80'); r2.setAttribute('y1', '100');
+                r2.setAttribute('x2', '150'); r2.setAttribute('y2', '105');
+                muscText.innerHTML = "Ciliary Muscles: <b>Contracted</b>";
+                lensText.innerHTML = "Lens Shape: <b>Bulged (Thick)</b>";
+            }
+        }
+
+        // --- Pinhole Simulator ---
+        function updatePinSim() {
+            const val = parseInt(document.getElementById('pin-slider').value);
+            const hole = document.getElementById('pin-hole-circ');
+            const coneTop = document.getElementById('pin-ray-cone-top');
+            const coneBot = document.getElementById('pin-ray-cone-bot');
+            const img = document.getElementById('pin-img-result');
+            const brightText = document.getElementById('pin-bright-text');
+            const blurText = document.getElementById('pin-blur-text');
+            const r = 1 + (val * 0.4);
+            hole.setAttribute('r', r);
+            coneTop.setAttribute('points', `15,45 100,${70-r} 100,${70+r} 185,${95+val*2} 185,${95-val*2}`);
+            coneBot.setAttribute('points', `15,100 100,${70-r} 100,${70+r} 185,${40+val*2} 185,${40-val*2}`);
+            const blur = (val - 1) * 0.6;
+            img.style.filter = `blur(${blur}px)`;
+            img.style.opacity = 0.4 + (val * 0.04);
+            brightText.innerText = val < 5 ? "Dim" : (val < 10 ? "Moderate" : "Very Bright");
+            blurText.innerText = val < 4 ? "Sharp" : (val < 9 ? "Soft" : "Very Blurry");
+        }
+
+        function checkRetina() {
+            const sol = { 'dzr-1':'r-ps', 'dzr-2':'r-pr', 'dzr-3':'r-rods', 'dzr-4':'r-cones', 'dzr-5':'r-light', 'dzr-6':'r-mov', 'dzr-7':'r-bright', 'dzr-8':'r-col', 'dzr-9':'r-elec', 'dzr-10':'r-on' };
+            let score = 0;
+            for (let id in sol) {
+                const zone = document.getElementById(id);
+                if (zone.children.length > 0 && zone.children[0].id === sol[id]) { score++; zone.style.borderColor = '#10b981'; }
+                else { zone.style.borderColor = '#ef4444'; }
+            }
+            document.getElementById('retina-result').innerText = `Completed: ${score}/10`;
+        }
+
+        const plenaryData = [
+            { q: "Photosensitive surface in a camera = retina in the eye.", a: "t" },
+            { q: "Rods are sensitive to colour and bright light.", a: "f" },
+            { q: "Optic nerves transmit electrical impulses to the brain.", a: "t" },
+            { q: "The shutter controls the amount of light that enters the camera.", a: "f" },
+            { q: "Images formed in the human eye are real.", a: "t" },
+            { q: "Larger pinhole = sharper image.", a: "f" },
+            { q: "Image in a camera is virtual.", a: "f" },
+            { q: "Vertically inverted means upside down.", a: "t" },
+            { q: "Distant focus makes the lens thicker.", a: "f" },
+            { q: "Cells in retina detecting light are photoreceptors.", a: "t" }
+        ];
+
+        const container = document.getElementById('plenary-container');
+        plenaryData.forEach((item, i) => {
+            container.innerHTML += `
+                <div class="flex items-center justify-between p-3 bg-white/5 rounded border border-white/10">
+                    <span>${i+1}. ${item.q}</span>
+                    <select id="p${i}" class="bg-slate-800 text-white rounded p-1 border-slate-700">
+                        <option value="">?</option><option value="t">True</option><option value="f">False</option>
+                    </select>
+                </div>`;
+        });
+
+        function markPlenary() {
+            let score = 0;
+            plenaryData.forEach((item, i) => { if (document.getElementById('p' + i).value === item.a) score++; });
+            document.getElementById('plenary-result').innerText = `Final Score: ${score}/10`;
+        }
+
+        // Drag and Drop Logic
+        let draggedItem = null;
+        function initDragEvents() {
+            document.querySelectorAll('.drag-item').forEach(item => {
+                item.addEventListener('dragstart', () => { draggedItem = item; item.style.opacity = '0.5'; });
+                item.addEventListener('dragend', () => { draggedItem = null; item.style.opacity = '1'; });
+            });
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                zone.addEventListener('dragover', e => e.preventDefault());
+                zone.addEventListener('drop', () => {
+                    if (draggedItem) {
+                        const sourceContainer = draggedItem.closest('#retina-source') || draggedItem.closest('#anatomy-parts-source');
+                        if (zone.children.length > 0 && sourceContainer) {
+                            sourceContainer.appendChild(zone.children[0]);
+                        }
+                        zone.appendChild(draggedItem);
+                    }
+                });
+            });
+        }
+
+        window.onload = () => { setEyeFocus('distant'); updatePinSim(); initDragEvents(); };
+    </script>
+</body>
+</html>
